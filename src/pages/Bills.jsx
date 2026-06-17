@@ -8,17 +8,30 @@ function Bills() {
   const [service, setService] = useState("");
   const [customerId, setCustomerId] = useState("");
   const [amount, setAmount] = useState("");
+  const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("success");
 
   if (!user) return <Navigate to="/login" />;
 
   const handlePay = () => {
-    if (!service || !customerId || !amount) return;
+    if (!service || !customerId || !amount) {
+      setMessageType("error");
+      setMessage("Please select a service and enter both customer ID and amount.");
+      return;
+    }
 
-    payBill(service, customerId, amount);
+    const result = payBill(service, customerId, amount);
 
-    setService("");
-    setCustomerId("");
-    setAmount("");
+    if (result?.success) {
+      setMessageType("success");
+      setMessage(result.message);
+      setService("");
+      setCustomerId("");
+      setAmount("");
+    } else {
+      setMessageType("error");
+      setMessage(result?.message || "Unable to complete bill payment.");
+    }
   };
 
   return (
@@ -70,6 +83,16 @@ function Bills() {
         >
           Pay Bill
         </button>
+
+        {message && (
+          <p
+            className={`mt-4 text-center text-sm ${
+              messageType === "success" ? "text-green-700" : "text-red-600"
+            }`}
+          >
+            {message}
+          </p>
+        )}
 
       </div>
 

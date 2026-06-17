@@ -37,7 +37,18 @@ function Navbar() {
             <Link to="/dashboard" className="text-gray-600 hover:text-blue-600">
               Dashboard
             </Link>
-
+            <Link to="/airtime" className="text-gray-600 hover:text-blue-600">
+              Airtime
+            </Link>
+            <Link to="/data" className="text-gray-600 hover:text-blue-600">
+              Data
+            </Link>
+            <Link to="/bills" className="text-gray-600 hover:text-blue-600">
+              Bills
+            </Link>
+            <Link to="/deposit" className="text-gray-600 hover:text-blue-600">
+              Deposit
+            </Link>
             <button
               onClick={logout}
               className="bg-red-500 text-white px-4 py-2 rounded-lg"

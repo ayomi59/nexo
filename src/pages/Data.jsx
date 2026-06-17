@@ -8,17 +8,30 @@ function Data() {
   const [network, setNetwork] = useState("");
   const [plan, setPlan] = useState("");
   const [amount, setAmount] = useState("");
+  const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("success");
 
   if (!user) return <Navigate to="/login" />;
 
   const handleBuy = () => {
-    if (!network || !plan || !amount) return;
+    if (!network || !plan || !amount) {
+      setMessageType("error");
+      setMessage("Please select a network, plan, and enter an amount.");
+      return;
+    }
 
-    buyData(network, plan, amount);
+    const result = buyData(network, plan, amount);
 
-    setNetwork("");
-    setPlan("");
-    setAmount("");
+    if (result?.success) {
+      setMessageType("success");
+      setMessage(result.message);
+      setNetwork("");
+      setPlan("");
+      setAmount("");
+    } else {
+      setMessageType("error");
+      setMessage(result?.message || "Unable to complete data purchase.");
+    }
   };
 
   return (
@@ -75,6 +88,16 @@ function Data() {
         >
           Buy Data
         </button>
+
+        {message && (
+          <p
+            className={`mt-4 text-center text-sm ${
+              messageType === "success" ? "text-green-700" : "text-red-600"
+            }`}
+          >
+            {message}
+          </p>
+        )}
 
       </div>
 

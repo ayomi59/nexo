@@ -7,10 +7,51 @@ Currently, two official plugins are available:
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
 - [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Start the app:
+   ```bash
+   npm run dev
+   ```
+3. Open `http://localhost:5174`
 
-## Expanding the ESLint configuration
+## What this app includes
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React + Vite frontend
+- React Router page routing
+- localStorage-based auth/demo wallet
+- deposit, airtime, data, and bill payment flows
+- Protected routes and 404 page
+
+## Important notes
+
+This app is currently a demo/prototype.
+
+- Authentication is stored in `localStorage`
+- Passwords are saved in plain text
+- Payment flows are simulated and not connected to real providers
+- Not production-ready until backend/auth/security are added
+
+## Deployment
+
+This app can be deployed as a static site.
+For Vercel, Netlify, or Cloudflare Pages:
+
+- Build with `npm run build`
+- Deploy the generated `dist` folder
+
+For Vercel, a `vercel.json` file is included with SPA routing.
+For Netlify, use `_redirects` in `public`.
+
+## Expanding the app
+
+If you want to make it production-ready next, add:
+- real backend authentication
+- hashed passwords and secure sessions
+- secure API endpoints
+- real payment provider integration
+- server-side validation and persistence

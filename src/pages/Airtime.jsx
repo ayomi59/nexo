@@ -7,16 +7,36 @@ function Airtime() {
 
   const [phone, setPhone] = useState("");
   const [amount, setAmount] = useState("");
+  const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("success");
 
   if (!user) return <Navigate to="/login" />;
 
   const handleBuy = () => {
-    if (!phone || !amount) return;
+    if (!phone || !amount) {
+      setMessageType("error");
+      setMessage("Please enter both phone number and amount.");
+      return;
+    }
 
-    buyAirtime(phone, amount);
+    const phoneDigits = phone.replace(/\D/g, "");
+    if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+      setMessageType("error");
+      setMessage("Please enter a valid phone number.");
+      return;
+    }
 
-    setPhone("");
-    setAmount("");
+    const result = buyAirtime(phoneDigits, amount);
+
+    if (result?.success) {
+      setMessageType("success");
+      setMessage(result.message);
+      setPhone("");
+      setAmount("");
+    } else {
+      setMessageType("error");
+      setMessage(result?.message || "Unable to complete airtime purchase.");
+    }
   };
 
   return (
@@ -53,6 +73,16 @@ function Airtime() {
         >
           Buy Airtime
         </button>
+
+        {message && (
+          <p
+            className={`mt-4 text-center text-sm ${
+              messageType === "success" ? "text-green-700" : "text-red-600"
+            }`}
+          >
+            {message}
+          </p>
+        )}
 
       </div>
 
